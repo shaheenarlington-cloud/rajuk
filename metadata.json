@@ -1,5 +1,5 @@
 {
-  "name": "DhakaArch AI - RAJUK & BNBC Compliance Platform",
+  "name": "D4S ArchVision AI - RAJUK & BNBC Compliance Platform",
   "description": "Modular AI platform for automated building design and zoning compliance in Dhaka, Bangladesh, strictly integrating RAJUK and BNBC regulations.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
