@@ -16,7 +16,7 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({ project, result }) => 
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'assistant',
-      content: `Hello! I am your BNBC & RAJUK AI Architectural Advisor. I have loaded your current project **"${project.projectName}"** in **${project.location}** (${project.landArea} ${project.landUnit}, {frontRoadWidth}ft road). Ask me anything about FAR calculations, setback exemptions, fire safety regulations, parking bay requirements, or RAJUK DAP bylaws!`,
+      content: `Hello! I am your BNBC & RAJUK AI Architectural Advisor. I have loaded your current project **"${project.projectName}"** in **${project.location}** (${project.landArea} ${project.landUnit}, ${project.frontRoadWidth}ft road). Ask me anything about FAR calculations, setback exemptions, fire safety regulations, parking bay requirements, or RAJUK DAP bylaws!`,
     },
   ]);
   const [inputMessage, setInputMessage] = useState('');
@@ -39,6 +39,10 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({ project, result }) => 
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: userText,
+          history: messages.map((item) => ({
+            role: item.role === "assistant" ? "model" : "user",
+            content: item.content,
+          })),
           contextData: { project, result },
         }),
       });
